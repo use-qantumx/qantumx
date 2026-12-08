@@ -1,4 +1,4 @@
-// Collects the compiled contracts into one generated file used by the app (/deploy, reads) and by
+// Collects the compiled contracts into one generated file used by the app (contract reads) and by
 // scripts/verify-deployment.mjs:
 //   src/lib/contracts/artifacts.json  (abi, creation + runtime bytecode, named immutable ranges)
 // Run after a forge build:

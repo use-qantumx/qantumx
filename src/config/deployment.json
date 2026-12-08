@@ -1,8 +1,12 @@
 {
-  "note": "Robinhood Chain (4663) addresses of this build. Filled after the owner deploys from the local /deploy page; TBA until then.",
-  "keyFactory": "TBA",
-  "verifier": "TBA",
-  "factory": "TBA",
-  "block": 0,
-  "txs": { "keyFactory": "", "verifier": "", "factory": "" }
+  "note": "Robinhood Chain (4663) addresses of this build, deployed 8 Dec 2026. block = block of the first deployment transaction (MLDSAKeyFactory); event scans start there.",
+  "keyFactory": "0x0326944c44e407f7923e14851c0bf0d6098c0f35",
+  "verifier": "0x0d83d8703126c759a9fbfd0bcc1f1e5cccf4da52",
+  "factory": "0x19e210df674fcce1eb6a20d92b9f00f9f2fb77a2",
+  "block": 133202578,
+  "txs": {
+    "keyFactory": "0x3da075679064258fe01138a07324c892800cd2f1650a758dc5f29c133b628208",
+    "verifier": "0x477081d4e356d521131a4ce02a9b9f6d7493ba6b2b384f7ffd05197e39a41991",
+    "factory": "0xf15e474616d61ec8549fc968c64d3f64fee070f524e89d76f865d1399dd05b6c"
+  }
 }

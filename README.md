@@ -10,7 +10,7 @@ This repository (https://github.com/use-qantumx/qantumx) holds the code behind h
 
 - **What is in this repository now.** The Solidity contracts (`QantumxVault`, `QantumxFactory`, `QantumxTerms`) with their Foundry tests, the ML-DSA cross-implementation test (signatures made in Node with `@noble/post-quantum`, verified by the Solidity verifier), the scripts that sign test digests and write the fixtures, the compiled contract artifacts, and `verify-deployment`, which compares bytecode on Robinhood Chain with this build.
 - **What the live site runs that is not in this repository yet.** The website itself: the pages for the vault, writing and signing a mandate, reading a mandate, the delegate view, the signed-mandate check, the evidence page, the API routes, the RPC relay, the wallet dialog and the browser key storage. Those files are added here in later stages.
-- **Contracts are not deployed yet.** Until they are, `src/config/deployment.json` says `TBA` and `verify-deployment` has nothing to compare.
+- **Contracts are live on Robinhood Chain** (deployed 8 Dec 2026, block 133202578, source verified on Blockscout). `src/config/deployment.json` holds the addresses and creation transactions, and `npm run verify-deployment` reports MATCH for all three.
 - **What nothing here claims.** ML-DSA-65 is designed to resist attacks from large quantum computers; that protects the vault's authority (new mandates, revocations, withdrawals). The delegate still spends through an ordinary wallet within the limits you set. Nothing here guarantees the safety of funds, and $QTX has no promised value.
 
 ## Layout
@@ -22,7 +22,7 @@ This repository (https://github.com/use-qantumx/qantumx) holds the code behind h
 | `contracts/setup.sh` | Fetches the pinned verifier and test libraries into `contracts/lib/` (not committed). |
 | `scripts/` | `mldsa-sign.mjs` and `mldsa-fixtures.mjs` (ML-DSA signing for the tests), `contracts-artifacts.mjs` (writes or checks the artifacts), `verify-deployment.mjs` and `verify-lib.mjs` with its test. |
 | `src/lib/contracts/artifacts.json` | ABI, creation and runtime bytecode of this build, used by `verify-deployment`. |
-| `src/config/deployment.json` | Robinhood Chain addresses once deployed (`TBA` now). |
+| `src/config/deployment.json` | Robinhood Chain addresses, creation transactions and start block of the deployment. |
 
 ## Run the tests
 
@@ -47,7 +47,7 @@ To check that `src/lib/contracts/artifacts.json` is exactly what these sources c
 
 ### What was checked for this snapshot
 
-8 Dec 2026 (UTC), Node.js 25.8.2, forge 1.5.1, on these files only (a fresh copy, `npm ci`): `npm test` 4 pass, 0 fail; `forge test --ffi --no-match-contract Fork` 41 passed, 0 failed (vault unit and fuzz 27, digest vector 1, invariants 4, ML-DSA cross-implementation 5, real ML-DSA signatures 4); `npm run contracts:artifacts -- --check` reports that `artifacts.json` matches the forge build. Not run for this snapshot: the two fork tests (they need a Robinhood Chain RPC) and anything on Robinhood Chain mainnet, because the contracts are not deployed.
+8 Dec 2026 (UTC), Node.js 25.8.2, forge 1.5.1, on these files only (a fresh copy, `npm ci`): `npm test` 4 pass, 0 fail; `forge test --ffi --no-match-contract Fork` 41 passed, 0 failed (vault unit and fuzz 27, digest vector 1, invariants 4, ML-DSA cross-implementation 5, real ML-DSA signatures 4); `npm run contracts:artifacts -- --check` reports that `artifacts.json` matches the forge build. Not run for this snapshot: the two fork tests (they need a Robinhood Chain RPC) and transactions on Robinhood Chain mainnet. Run later the same day against mainnet: `npm run verify-deployment` MATCH for the three deployed contracts.
 
 ## Look at the site
 
@@ -57,9 +57,9 @@ The site runs at https://qantumx.xyz. Its code lands in this repository in a lat
 
 | Contract | Address | Explorer |
 |---|---|---|
-| MLDSAKeyFactory | not deployed yet | — |
-| MLDSAVerifier | not deployed yet | — |
-| QantumxFactory | not deployed yet | — |
+| MLDSAKeyFactory | `0x0326944c44e407f7923e14851c0bf0d6098c0f35` | [Blockscout](https://robinhoodchain.blockscout.com/address/0x0326944c44e407f7923e14851c0bf0d6098c0f35?tab=contract) |
+| MLDSAVerifier | `0x0d83d8703126c759a9fbfd0bcc1f1e5cccf4da52` | [Blockscout](https://robinhoodchain.blockscout.com/address/0x0d83d8703126c759a9fbfd0bcc1f1e5cccf4da52?tab=contract) |
+| QantumxFactory | `0x19e210df674fcce1eb6a20d92b9f00f9f2fb77a2` | [Blockscout](https://robinhoodchain.blockscout.com/address/0x19e210df674fcce1eb6a20d92b9f00f9f2fb77a2?tab=contract) |
 | QantumxVault (one per key) | created through the factory | — |
 
 `QantumxVault` holds deposited ETH and tokens and answers only to one ML-DSA-65 public key: registering a mandate, revoking, withdrawing and rotating the key each need that key's signature over an EIP-712 digest, verified on chain. A delegate's use is checked against the mandate's target, function, pinned recipient, per-use and per-day amounts, use count and end date; anything outside is refused with reason bits. The vault has no owner address, no admin, no pause, no proxy and no upgrade path. `QantumxFactory` creates vaults and indexes them; it has no owner, no fee and no power over any vault. `MLDSAVerifier` and `MLDSAKeyFactory` are deployed unchanged from skalenetwork/mldsa-solidity at commit `088fee22dcacfc788fbf79bcc1b62daf4f26a5cf`.
