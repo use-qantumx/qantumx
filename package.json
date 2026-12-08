@@ -1,0 +1,17 @@
+{
+  "name": "qantumx",
+  "license": "MIT",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test scripts/*.test.mjs",
+    "contracts:setup": "bash contracts/setup.sh",
+    "contracts:artifacts": "node scripts/contracts-artifacts.mjs",
+    "contracts:fixtures": "node scripts/mldsa-fixtures.mjs",
+    "verify-deployment": "node scripts/verify-deployment.mjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.0.1",
+    "@noble/post-quantum": "^0.7.1"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "note": "Robinhood Chain (4663) addresses of this build. Filled after the owner deploys from the local /deploy page; TBA until then.",
+  "keyFactory": "TBA",
+  "verifier": "TBA",
+  "factory": "TBA",
+  "block": 0,
+  "txs": { "keyFactory": "", "verifier": "", "factory": "" }
+}
