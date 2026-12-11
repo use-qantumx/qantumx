@@ -11,7 +11,7 @@ This repository (https://github.com/use-qantumx/qantumx) holds the code behind h
 - **What is in this repository now.** The Solidity contracts (`QantumxVault`, `QantumxFactory`, `QantumxTerms`) with their Foundry tests, the ML-DSA cross-implementation test (signatures made in Node with `@noble/post-quantum`, verified by the Solidity verifier), the scripts that sign test digests and write the fixtures, the compiled contract artifacts, and `verify-deployment`, which compares bytecode on Robinhood Chain with this build.
 - **What the live site runs that is not in this repository yet.** The website itself: the pages for the vault, writing and signing a mandate, reading a mandate, the delegate view, the signed-mandate check, the evidence page, the API routes, the RPC relay, the wallet dialog and the browser key storage. Those files are added here in later stages.
 - **Contracts are live on Robinhood Chain** (deployed 8 Dec 2026, block 133202578, source verified on Blockscout). `src/config/deployment.json` holds the addresses and creation transactions, and `npm run verify-deployment` reports MATCH for all three.
-- **What nothing here claims.** ML-DSA-65 is designed to resist attacks from large quantum computers; that protects the vault's authority (new mandates, revocations, withdrawals). The delegate still spends through an ordinary wallet within the limits you set. Nothing here guarantees the safety of funds, and $QTX has no promised value.
+- **What nothing here claims.** ML-DSA-65 is designed to resist attacks from large quantum computers; that protects the vault's authority (new mandates, revocations, withdrawals). The delegate still spends through an ordinary wallet within the limits you set. Nothing here guarantees the safety of funds, and $QANTUMX has no promised value.
 
 ## Layout
 
@@ -90,7 +90,7 @@ Without flags it reads `src/config/deployment.json`. The script compares the byt
 
 ## Token
 
-$QTX is the Qantumx token on Robinhood Chain. Contract address: announced on https://qantumx.xyz at launch. It has no promised value. Token features are a concept: none of the contracts here require holding it.
+$QANTUMX is the Qantumx token on Robinhood Chain. Contract address on Robinhood Chain: `0x26124238452094c3502ba86f4175a8d01df48435` (also shown on https://qantumx.xyz/token). It has no promised value. Token features are a concept: none of the contracts here require holding it.
 
 ## Deploy your own
 
